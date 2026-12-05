@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPC — запчасти и ремонт локомотивов</title>
+<meta name="description" content="TPC: поставка запасных частей для локомотивов и ремонт локомотивов. Казахстан.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: деловой, уверенный, без лишних слов — как табличка на депо.
+   IDEA: окраска собственного тепловоза: синий кузов, жёлтые полосы, красно-жёлтый буферный брус.
+   PICTURE: фото своего тепловоза в цехе, в рамке с жёлтой кромкой.
+   COLOUR and TYPE: кобальтовый синий, графит, жёлтый акцент; Oswald + Manrope.
+   LAYOUT: шапка, синий первый экран с локомотивом, услуги, как работаем, контакты, подвал. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f2,#141619);--ink:light-dark(#16191d,#eceae5);--mute:light-dark(#555b63,#a7abb1);
+--red:light-dark(#1f4fc8,#5b86f0);--hero:#12307e;--gr:#1b2333;--yel:#f5c518;--org:#f5c518;--card:light-dark(#fff,#1c1f23);--line:light-dark(#dedbd4,#2c3036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}h3{font-size:22px;font-weight:500}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.photo img{animation:none!important}}
+
+header{position:sticky;top:0;z-index:5;background:var(--gr);color:#fff;border-bottom:4px solid var(--yel)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:600 26px/1 Oswald,sans-serif;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:26px;background:#2f66e6;box-shadow:6px 0 0 var(--yel)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#ffffff1f;outline:none}
+
+.hero{background:var(--hero);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px);margin-bottom:20px}
+.hero p{font-size:18px;max-width:34em;margin:0 0 28px;color:#dde6ff}
+.photo{margin:0}.photo img{display:block;width:100%;height:auto;border-radius:10px;border-bottom:6px solid var(--yel);box-shadow:0 24px 48px -20px #000a;animation:roll 1.2s cubic-bezier(.2,.8,.2,1) both}
+.photo figcaption{font-size:13px;color:#b9c6ea;margin-top:10px}.photo a{color:#fff}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:700;text-decoration:none}
+.btn.y{background:var(--org);color:#1a1a1a}.btn.o{border:2px solid #fff;color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes roll{from{transform:translateX(8%);opacity:0}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px}
+.card h3{margin-bottom:12px}
+.card ul{margin:14px 0 0;padding-left:20px;color:var(--mute)}.card li{margin:4px 0}
+.card p{margin:0;color:var(--mute)}
+.sh{margin:40px 0 14px}.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.chips li{font:500 20px/1 Oswald,sans-serif;padding:12px 18px;border-radius:6px;background:var(--gr);color:#fff;border-left:6px solid var(--yel)}
+.ic{width:52px;height:52px;margin-bottom:16px;color:var(--red)}
+
+.how{background:var(--gr);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;border-top:4px solid var(--yel)}
+.step{padding:24px 24px 8px 0;position:relative}
+.step::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--yel);border:4px solid var(--gr)}
+.step h3{margin:14px 0 8px}.step p{margin:0;color:#c9ccd1}
+
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lines{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lines div{background:var(--card);padding:16px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lines span{color:var(--mute)}.lines b{white-space:nowrap}.lines b.addr{white-space:normal;text-align:right}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.contact p{color:var(--mute);margin:0 0 20px;max-width:34em}
+.btn.r{background:#1f4fc8;color:#fff}
+
+footer{background:var(--gr);color:#c9ccd1;font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px max(5vw,16px)}
+
+@media(max-width:860px){.hero .in,.contact .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header><div class="in">
+  <a class="logo" href="#top"><i></i>TPC</a>
+  <nav><a href="#services">Услуги</a><a href="#how">Как работаем</a><a href="#contacts">Контакты</a></nav>
+</div></header>
+
+<section class="band hero" id="top"><div class="in">
+  <div class="txt">
+    <h1>Запчасти и ремонт локомотивов</h1>
+    <p>С 2008 года поставляем запасные части для тепловозов и выполняем ремонт подвижного состава. Подберём деталь по номеру или чертежу и доставим на ваше депо.</p>
+    <div class="btns">
+      <a class="btn y" href="#contacts">Отправить запрос</a>
+      <a class="btn o" href="#services">Наши услуги</a>
+    </div>
+  </div>
+<figure class="photo">
+    <img src="img/lokomotiv.jpg" width="1400" height="854" alt="Тепловоз ТЭМ2 в сине-жёлтой окраске в цехе">
+  </figure>
+</div></section>
+
+<section class="band" id="services"><div class="in">
+  <h2>Что мы делаем</h2>
+  <div class="grid">
+    <div class="card">
+      <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="9"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l6 6M32 32l6 6M38 10l-6 6M16 32l-6 6"/></svg>
+      <h3>Поставка запасных частей</h3>
+      <p>Новые и восстановленные детали для тепловозов, подбор аналогов.</p>
+      <ul><li>Узлы дизеля и топливной аппаратуры</li><li>Тяговые электродвигатели и электрооборудование</li><li>Колёсные пары, тормозное оборудование</li><li>Фильтры, уплотнения, расходные материалы</li></ul>
+    </div>
+    <div class="card">
+      <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M30 6a10 10 0 0 0-9 14L6 35a4 4 0 0 0 7 7l15-15a10 10 0 0 0 14-9l-6 6-6-2-2-6z"/></svg>
+      <h3>Ремонт локомотивов</h3>
+      <p>Выполняем все виды планового ремонта тепловозов — от ТО-3 до капитального.</p>
+      <ul><li>Техническое обслуживание ТО-3</li><li>Текущий ремонт ТР-1, ТР-2, ТР-3</li><li>Средний ремонт СР</li><li>Капитальный ремонт КР</li></ul>
+    </div>
+  </div>
+  <h3 class="sh">Серии тепловозов</h3>
+  <ul class="chips"><li>ТЭМ2</li><li>ТЭМ18ДМ</li><li>ТЭМ7</li><li>ТГМ</li><li>2ТЭ116</li><li>2ТЭ10</li></ul>
+</div></section>
+
+<section class="band how" id="how"><div class="in">
+  <h2>Как мы работаем</h2>
+  <div class="steps">
+    <div class="step"><h3>Запрос</h3><p>Присылаете номер детали, чертёж, фото или описание неисправности.</p></div>
+    <div class="step"><h3>Подбор и расчёт</h3><p>Подбираем деталь или объём работ и отправляем предложение со сроками.</p></div>
+    <div class="step"><h3>Договор</h3><p>Согласуем условия, оформляем документы.</p></div>
+    <div class="step"><h3>Поставка или ремонт</h3><p>Доставляем запчасти или выполняем ремонт в согласованный срок.</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contacts"><div class="in">
+  <div>
+    <h2>Контакты</h2>
+    <p>Напишите или позвоните — ответим на запрос и подготовим коммерческое предложение.</p>
+    <a class="btn r" href="mailto:info@tpc.kz">Написать на почту</a>
+  </div>
+  <div>
+    <div class="lines">
+      <div><span>Почта</span><b><a href="mailto:info@tpc.kz">info@tpc.kz</a></b></div>
+      <div><span>Телефон</span><b><a href="tel:+77212505121">8 (7212) 50-51-21</a></b></div>
+      <div><span>Часы работы</span><b>Пн–Пт 9:00–18:00, Сб–Вс выходной</b></div>
+      <div><span>Адрес</span><b class="addr">100022, Казахстан, г. Караганда,<br>ул. Складская, стр. 10</b></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="in"><span>© 2008–<span id="y">2026</span> ТОО «TRADE PRODUCTION COMPANY»</span><span>tpc.kz</span></div></footer>
+
+<script>{document.getElementById('y').textContent=new Date().getFullYear()}</script>
+</body>
+</html>
